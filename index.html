@@ -12,10 +12,9 @@
   main{max-width:1120px;margin:auto;padding:0 24px 80px}.hero{padding:110px 0 78px;max-width:850px}.eyebrow{color:var(--blue);font-size:19px;font-weight:600;margin:0 0 13px}.hero h1{font-size:clamp(46px,7.5vw,86px);line-height:1.04;letter-spacing:-.06em;margin:0;font-weight:720}.hero p{font-size:23px;line-height:1.38;color:var(--muted);max-width:650px;margin:25px 0 0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}.chip{padding:7px 12px;border-radius:99px;background:#e8e8ed;color:#515154;font-size:13px;font-weight:500}
   .section-head{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding:24px 0 20px}.project-section-head{border-top:0}.section-head h2{margin:0;font-size:30px;letter-spacing:-.045em}.section-head span{color:var(--muted);font-size:14px}
   .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-  .project{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,28%);gap:clamp(18px,4vw,44px);padding:clamp(20px,3vw,34px);background:linear-gradient(145deg,color-mix(in srgb,var(--card),var(--ink) 5%),var(--card) 75%);border-radius:24px;box-shadow:0 12px 32px #0002;cursor:pointer;transition:transform .2s,box-shadow .2s}
+  .project{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,28%);gap:clamp(18px,4vw,44px);padding:clamp(20px,3vw,34px);background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--card),var(--art-color) 16%),var(--card) 68%);border-radius:24px;box-shadow:0 12px 32px #0002;cursor:pointer;transition:transform .2s,box-shadow .2s}
   .project:hover,.project:focus-within{transform:translateY(-3px);box-shadow:0 18px 38px #0003}
   .project.without-art{grid-template-columns:minmax(0,1fr)}
-  .project.featured{background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--card),#8b7bd5 16%),var(--card) 68%)}
   .project-copy{grid-column:1;grid-row:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
   .topline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
   .type{font-size:12px;font-weight:650;color:var(--muted)}
@@ -53,6 +52,7 @@
   .stack-icon{object-fit:contain;padding:5px}
   .community-icon{background:var(--line);color:var(--ink);font-size:13px;font-weight:700;text-decoration:none}
   .community-icon img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+  .community-icon .school-emblem{object-fit:contain;background:#fff}
   .community-period{color:var(--muted);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
   @media(max-width:650px){.profile-icon-list{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}}
   .project-stack{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
@@ -113,9 +113,10 @@
           <li><img class="stack-icon" src="images/stack/vscode.svg" alt="" width="52" height="52">VS Code</li>
           </ul>
         </section>
-        <section aria-labelledby="communities-title">
-          <h3 id="communities-title">Communities</h3>
+        <section aria-labelledby="affiliations-title">
+          <h3 id="affiliations-title">Affiliations</h3>
           <ul class="profile-icon-list">
+          <li><a class="community-icon" href="https://ssu.ac.kr/" target="_blank" rel="noopener" aria-label="숭실대학교 홈페이지"><img class="school-emblem" src="images/communities/soongsil.jpg" alt="" width="52" height="52"></a><span>숭실대학교<br>AI소프트웨어학부</span><span class="community-period"><time datetime="2026-03">2026.03</time> ~</span></li>
           <li><a class="community-icon" href="https://www.instagram.com/yourssu_official/" target="_blank" rel="noopener" aria-label="유어슈 Instagram"><img src="images/communities/yourssu.jpg" alt="" width="52" height="52"></a><span>유어슈</span><span class="community-period"><time datetime="2026-03">2026.03</time> ~</span></li>
           <li><a class="community-icon" href="https://www.instagram.com/official_sccc_/" target="_blank" rel="noopener" aria-label="SCCC Instagram"><img src="images/communities/sccc.jpg" alt="" width="52" height="52"></a><span>SCCC</span><span class="community-period"><time datetime="2026-03">2026.03</time> ~</span></li>
           <li><a class="community-icon" href="https://www.instagram.com/solved_soongsil/" target="_blank" rel="noopener" aria-label="Solved Instagram"><img src="images/communities/solved.jpg" alt="" width="52" height="52"></a><span>Solved</span><span class="community-period"><time datetime="2026-03">2026.03</time> ~</span></li>
@@ -206,7 +207,8 @@ const projects=[
       "vscode",
       "xcode",
       "swift"
-    ]
+    ],
+    "artColor": "#80b8db"
   },
   {
     "id": "melog",
@@ -374,9 +376,9 @@ function renderProjects() {
   grid.innerHTML = visibleProjects.map((project, index) => {
     const layout = index < 2 ? 'featured' : '';
     const art = project.screenshot
-      ? `<div class="project-art" style="--art-color:${project.artColor}"><img class="project-shot" src="${project.screenshot}" alt="" loading="lazy"></div>`
+      ? `<div class="project-art"><img class="project-shot" src="${project.screenshot}" alt="" loading="lazy"></div>`
       : '';
-    return `<article id="project-${project.id}" class="project ${layout} ${art ? '' : 'without-art'}" onclick="showDetail('${project.id}')">
+    return `<article id="project-${project.id}" class="project ${layout} ${art ? '' : 'without-art'}" style="--art-color:${project.artColor}" onclick="showDetail('${project.id}')">
       ${art}
       <div class="project-copy">
         <div class="topline"><span class="status ${project.statusClass}">${project.status}</span><span class="type">${project.type}</span></div>
