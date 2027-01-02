@@ -22,6 +22,8 @@
   .profile-disciplines dt{font-size:clamp(22px,2.7vw,28px);font-weight:700;line-height:1.2;color:var(--ink)}
   .profile-disciplines dd{margin:10px 0 0;font-size:17px;line-height:1.6;color:var(--muted)}
   @media(max-width:650px){.profile-disciplines{grid-template-columns:1fr;gap:20px;margin-top:12px}}
+  .profile-project-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+  .profile-project-links a{color:var(--blue);font-size:15px;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -34,14 +36,26 @@
         <div>
           <dt>iOS Developer</dt>
           <dd>동아리 유어슈에 들어오면서 iOS 개발을 시작했습니다. 이후 Swift와 SwiftUI로 학생들이 학교 소식과 학사 정보를 쉽게 확인할 수 있도록 이슈인슈와 내숭을 만들고 App Store에 배포했습니다.</dd>
+          <dd class="profile-project-links">
+            <a href="#project-new-project-1794760578647" onclick="event.preventDefault();showDetail('new-project-1794760578647')">이슈인슈 →</a>
+            <a href="#project-new-project-1798596658009" onclick="event.preventDefault();showDetail('new-project-1798596658009')">내숭 →</a>
+          </dd>
         </div>
         <div>
           <dt>AI Engineer</dt>
           <dd>이슈인슈에서 AI가 공지 본문을 읽고 행사 일정과 신청 마감일을 찾아 캘린더에 표시하도록 구현했습니다. 요즘은 인공지능의 바탕이 되는 수학을 공부하고 있습니다.</dd>
+          <dd class="profile-project-links">
+            <a href="#project-new-project-1794760578647" onclick="event.preventDefault();showDetail('new-project-1794760578647')">이슈인슈 →</a>
+            <a href="#project-depth-anaglyph" onclick="event.preventDefault();showDetail('depth-anaglyph')">AI 깊이 맵 기반 적청 입체 영상 →</a>
+          </dd>
         </div>
         <div>
           <dt>Embedded Developer</dt>
           <dd>아두이노로 압력 센서가 달린 발판을 만들어 Unity 리듬게임에 연결했습니다. ESP32와 MicroPython으로는 자이로 센서의 움직임에 반응하는 POV 홀로그램을 구현했습니다.</dd>
+          <dd class="profile-project-links">
+            <a href="#project-pressure-rhythm" onclick="event.preventDefault();showDetail('pressure-rhythm')">압력형 리듬게임 →</a>
+            <a href="#project-pov-hologram" onclick="event.preventDefault();showDetail('pov-hologram')">POV 홀로그램 →</a>
+          </dd>
         </div>
       </dl>
     </section>
@@ -198,7 +212,7 @@ const projects=[
 ];
 const grid=document.getElementById('projectGrid');
 function applyImageBackground(img){const area=img.parentElement;const sample=document.createElement('canvas');const context=sample.getContext('2d');sample.width=24;sample.height=24;try{context.drawImage(img,0,0,24,24);const pixels=context.getImageData(0,0,24,24).data;let r=0,g=0,b=0,count=0;for(let i=0;i<pixels.length;i+=4){r+=pixels[i];g+=pixels[i+1];b+=pixels[i+2];count++}r=Math.round(r/count);g=Math.round(g/count);b=Math.round(b/count);area.style.backgroundColor=`rgb(${r}, ${g}, ${b})`}catch(error){area.style.backgroundColor='#f5f5f7'}}
-function renderProjects(){const visibleProjects=projects.filter(p=>p.visible!==false);document.getElementById('myWorkCount').textContent=`${visibleProjects.length} projects`;grid.innerHTML=visibleProjects.map((p,i)=>`<article class="project ${i===0?'featured':''}" onclick="showDetail('${p.id}')"><div class="topline"><span class="type">${p.type}</span><span class="status ${p.statusClass}">${p.status}</span></div><h3>${p.title}</h3><p class="description">${p.desc}</p><div class="meta"><span>${p.date}</span><span class="arrow">→</span></div>${p.screenshot?`<div class="project-art"><img class="project-shot" src="${p.screenshot}" alt="${p.title} 스크린샷"></div>`:''}</article>`).join('')}
+function renderProjects(){const visibleProjects=projects.filter(p=>p.visible!==false);document.getElementById('myWorkCount').textContent=`${visibleProjects.length} projects`;grid.innerHTML=visibleProjects.map((p,i)=>`<article id="project-${p.id}" class="project ${i===0?'featured':''}" onclick="showDetail('${p.id}')"><div class="topline"><span class="type">${p.type}</span><span class="status ${p.statusClass}">${p.status}</span></div><h3>${p.title}</h3><p class="description">${p.desc}</p><div class="meta"><span>${p.date}</span><span class="arrow">→</span></div>${p.screenshot?`<div class="project-art"><img class="project-shot" src="${p.screenshot}" alt="${p.title} 스크린샷"></div>`:''}</article>`).join('')}
 renderProjects();
 function escapeHtml(value){return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function formatMarkdownInline(value){return escapeHtml(value).replace(/@\[(muted-)?video\]\(([^\s)]+)\)/g,(_,muted,src)=>`<video controls ${muted?'muted':''} playsinline preload="metadata"><source src="${src}">이 브라우저에서는 영상을 재생할 수 없습니다.</video>`).replace(/!\[([^\]]*)\]\(([^\s)]+)\)/g,(_,alt,src)=>`<img class="${alt.includes('앱 아이콘')?'markdown-icon':''}" src="${src}" alt="${alt}">`).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1 ↗</a>')}
