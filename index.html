@@ -26,10 +26,8 @@
   .project-title{font:inherit;letter-spacing:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer}
   .project-title:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:3px}
   .description{font-size:15px;line-height:1.55;margin:0;color:var(--muted)}
-  .project-art{grid-column:2;grid-row:1;min-width:0;display:grid;place-items:center;padding:14px;border-radius:16px;background:radial-gradient(ellipse at 50% 20%,var(--card),color-mix(in srgb,var(--card),var(--ink) 9%));box-shadow:inset 0 3px 12px #0001}
+  .project-art{grid-column:2;grid-row:1;min-width:0;display:grid;place-items:center;padding:14px;border-radius:16px;background:radial-gradient(ellipse at 45% 20%,color-mix(in srgb,var(--card),var(--art-color) 35%),color-mix(in srgb,var(--card),var(--art-color) 16%) 75%);box-shadow:inset 0 3px 12px #0001}
   .project-shot{display:block;width:auto;max-width:100%;height:auto;max-height:114px;object-fit:contain;border-radius:8px;filter:drop-shadow(0 8px 10px #0007)}
-  .featured .project-art{background:radial-gradient(ellipse at 45% 20%,color-mix(in srgb,var(--card),#aea1fa 35%),color-mix(in srgb,var(--card),#8379cc 16%) 75%)}
-  .featured:nth-child(2) .project-art{background:radial-gradient(ellipse at 45% 20%,color-mix(in srgb,var(--card),#efaedc 35%),color-mix(in srgb,var(--card),#bf7faf 16%) 75%)}
   .featured .project-shot{border-radius:22%;transform:translateY(-4px);filter:drop-shadow(0 14px 14px #0008)}
   .meta{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:14px;font-size:13px;color:var(--muted)}
   .arrow{margin-left:auto;font-size:19px;transition:transform .2s}
@@ -166,7 +164,8 @@ const projects=[
       "figma",
       "xcode",
       "vscode"
-    ]
+    ],
+    "artColor": "#aea1fa"
   },
   {
     "id": "new-project-1794760578647",
@@ -188,7 +187,8 @@ const projects=[
       "xcode",
       "vscode",
       "figma"
-    ]
+    ],
+    "artColor": "#efaedc"
   },
   {
     "id": "melodial",
@@ -223,7 +223,8 @@ const projects=[
     "stack": [
       "swift",
       "xcode"
-    ]
+    ],
+    "artColor": "#e8a1bb"
   },
   {
     "id": "tonedeck",
@@ -240,7 +241,8 @@ const projects=[
     "stack": [
       "swift",
       "xcode"
-    ]
+    ],
+    "artColor": "#9faccf"
   },
   {
     "id": "hologram-crane",
@@ -257,7 +259,8 @@ const projects=[
     "stack": [
       "unity",
       "vscode"
-    ]
+    ],
+    "artColor": "#ad91e8"
   },
   {
     "id": "seat-kiosk",
@@ -276,7 +279,8 @@ const projects=[
       "sqlite",
       "javascript",
       "vscode"
-    ]
+    ],
+    "artColor": "#79c09c"
   },
   {
     "id": "depth-anaglyph",
@@ -294,7 +298,8 @@ const projects=[
       "python",
       "numpy",
       "vscode"
-    ]
+    ],
+    "artColor": "#ed9292"
   },
   {
     "id": "pov-hologram",
@@ -312,7 +317,8 @@ const projects=[
       "espressif",
       "micropython",
       "vscode"
-    ]
+    ],
+    "artColor": "#6dc6d7"
   },
   {
     "id": "pressure-rhythm",
@@ -331,7 +337,8 @@ const projects=[
       "unity",
       "python",
       "vscode"
-    ]
+    ],
+    "artColor": "#efaa75"
   }
 ];
 const grid=document.getElementById('projectGrid');
@@ -367,7 +374,7 @@ function renderProjects() {
   grid.innerHTML = visibleProjects.map((project, index) => {
     const layout = index < 2 ? 'featured' : '';
     const art = project.screenshot
-      ? `<div class="project-art"><img class="project-shot" src="${project.screenshot}" alt="" loading="lazy"></div>`
+      ? `<div class="project-art" style="--art-color:${project.artColor}"><img class="project-shot" src="${project.screenshot}" alt="" loading="lazy"></div>`
       : '';
     return `<article id="project-${project.id}" class="project ${layout} ${art ? '' : 'without-art'}" onclick="showDetail('${project.id}')">
       ${art}
