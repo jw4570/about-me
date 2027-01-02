@@ -12,10 +12,10 @@
   main{max-width:1120px;margin:auto;padding:0 24px 80px}.hero{padding:110px 0 78px;max-width:850px}.eyebrow{color:var(--blue);font-size:19px;font-weight:600;margin:0 0 13px}.hero h1{font-size:clamp(46px,7.5vw,86px);line-height:1.04;letter-spacing:-.06em;margin:0;font-weight:720}.hero p{font-size:23px;line-height:1.38;color:var(--muted);max-width:650px;margin:25px 0 0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}.chip{padding:7px 12px;border-radius:99px;background:#e8e8ed;color:#515154;font-size:13px;font-weight:500}
   .section-head{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding:24px 0 20px}.project-section-head{border-top:0}.section-head h2{margin:0;font-size:30px;letter-spacing:-.045em}.section-head span{color:var(--muted);font-size:14px}
   .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-  .project{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,28%);gap:clamp(18px,4vw,44px);padding:clamp(20px,3vw,34px);background:linear-gradient(145deg,#28282d,#17171b 75%);border-radius:24px;box-shadow:0 12px 32px #0006;cursor:pointer;transition:transform .2s,box-shadow .2s}
-  .project:hover,.project:focus-within{transform:translateY(-3px);box-shadow:0 18px 38px #0009}
+  .project{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,28%);gap:clamp(18px,4vw,44px);padding:clamp(20px,3vw,34px);background:linear-gradient(145deg,color-mix(in srgb,var(--card),var(--ink) 5%),var(--card) 75%);border-radius:24px;box-shadow:0 12px 32px #0002;cursor:pointer;transition:transform .2s,box-shadow .2s}
+  .project:hover,.project:focus-within{transform:translateY(-3px);box-shadow:0 18px 38px #0003}
   .project.without-art{grid-template-columns:minmax(0,1fr)}
-  .project.featured{grid-template-columns:minmax(0,1fr) minmax(140px,35%);background:radial-gradient(ellipse at top right,#2f2b47,#202026 56%,#19191d)}
+  .project.featured{grid-template-columns:minmax(0,1fr) minmax(140px,35%);background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--card),#8b7bd5 16%),var(--card) 68%)}
   .project-copy{grid-column:1;grid-row:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
   .topline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
   .type{font-size:12px;font-weight:650;color:var(--muted)}
@@ -27,10 +27,10 @@
   .project-title{font:inherit;letter-spacing:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer}
   .project-title:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:3px}
   .description{font-size:15px;line-height:1.55;margin:0;color:var(--muted)}
-  .project-art{grid-column:2;grid-row:1;min-width:0;display:grid;place-items:center;padding:14px;border-radius:16px;background:radial-gradient(ellipse at 50% 20%,#ffffff15,#0004);box-shadow:inset 0 3px 12px #0003}
+  .project-art{grid-column:2;grid-row:1;min-width:0;display:grid;place-items:center;padding:14px;border-radius:16px;background:radial-gradient(ellipse at 50% 20%,var(--card),color-mix(in srgb,var(--card),var(--ink) 9%));box-shadow:inset 0 3px 12px #0001}
   .project-shot{display:block;width:auto;max-width:100%;height:auto;max-height:114px;object-fit:contain;border-radius:8px;filter:drop-shadow(0 8px 10px #0007)}
-  .featured .project-art{min-height:clamp(150px,22vw,215px);background:radial-gradient(ellipse at 45% 20%,#514675,#20263d 75%)}
-  .featured:nth-child(2) .project-art{background:radial-gradient(ellipse at 45% 20%,#644060,#2c2038 75%)}
+  .featured .project-art{min-height:clamp(150px,22vw,215px);background:radial-gradient(ellipse at 45% 20%,color-mix(in srgb,var(--card),#aea1fa 35%),color-mix(in srgb,var(--card),#8379cc 16%) 75%)}
+  .featured:nth-child(2) .project-art{background:radial-gradient(ellipse at 45% 20%,color-mix(in srgb,var(--card),#efaedc 35%),color-mix(in srgb,var(--card),#bf7faf 16%) 75%)}
   .featured .project-shot{max-height:clamp(112px,16vw,160px);border-radius:22%;transform:translateY(-4px);filter:drop-shadow(0 14px 14px #0008)}
   .meta{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:14px;font-size:13px;color:var(--muted)}
   .arrow{margin-left:auto;font-size:19px;transition:transform .2s}
